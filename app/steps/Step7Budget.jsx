@@ -2,8 +2,8 @@
 import { FormCard, Field, OptionsGrid, NavBar, SectionIntro } from '../ui'
 
 const BUDGET_OPTIONS = [
-  { label: 'Under ₹10K',   sub: 'Starter',    value: 'Under ₹10,000' },
-  { label: '₹10K – ₹25K', sub: 'Growth',      value: '₹10,000 – ₹25,000' },
+  // { label: 'Under ₹10K',   sub: 'Starter',    value: 'Under ₹10,000' },
+  // { label: '₹10K – ₹25K', sub: 'Growth',      value: '₹10,000 – ₹25,000' },
   { label: '₹25K – ₹50K', sub: 'Accelerate',  value: '₹25,000 – ₹50,000' },
   { label: '₹50K – ₹1L',  sub: 'Scale',       value: '₹50,000 – ₹1,00,000' },
   { label: '₹1L+',         sub: 'Enterprise',  value: 'Above ₹1,00,000' },
@@ -46,6 +46,18 @@ export default function Step7Budget({ data, update, onNext, onBack, stepNumber, 
             selected={data.budgetFlex} onChange={v => update({ budgetFlex: v })}
           />
         </Field>
+         <Field label="Have you run any paid ads before?">
+                  <OptionsGrid
+                    options={['Yes, regularly', 'Tried once or twice', 'No, never']}
+                    selected={data.paidAdsBefore} onChange={v => update({ paidAdsBefore: v })}
+                  />
+                </Field>
+                 <Field label="Do you have any specific target location?">
+                  <OptionsGrid
+                    options={['Yes','No']}
+                    selected={data.target_location} onChange={v => update({ target_location: v })}
+                  />
+                </Field>
       </FormCard>
       <NavBar onBack={onBack} onNext={onNext} stepNumber={stepNumber} totalSteps={totalSteps} nextLabel="Next — Content →" />
     </div>

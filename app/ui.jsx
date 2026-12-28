@@ -153,7 +153,13 @@ export function OptionsGrid({ options, selected, onChange, multi = false }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 10 }}>
       {options.map(opt => (
+        <>{opt != "Others" && 
         <OptionPill key={opt} label={opt} selected={isSelected(opt)} onClick={() => toggle(opt)} />
+        }
+        {opt  == "Others" &&
+       <TextInput   placeholder={"Others"}  onChange={(e)=>onChange(e.target.value)}  type= {'text'} />
+        }
+        </>
       ))}
     </div>
   )

@@ -1,5 +1,5 @@
 'use client'
-import { FormCard, Field, TextArea, OptionsGrid, NavBar, SectionIntro } from '../ui'
+import { FormCard, Field, TextArea, OptionsGrid, NavBar, SectionIntro, TextInput } from '../ui'
 
 const SCALE = ['1', '2', '3', '4', '5']
 
@@ -50,6 +50,15 @@ export default function Step9Comms({ data, update, onNext, onBack, stepNumber, t
         <Field label="Anything else you'd like us to know before we get started?">
           <TextArea value={data.anythingElse} onChange={v => update({ anythingElse: v })} placeholder="e.g. We're launching a new outlet in June. We have a big sale coming up in October..." />
         </Field>
+
+
+     {/* <Field label="Who will be the point of contact for approvals? (If any)">
+          <TextArea value={data.contact_for_approvals} onChange={v => update({ contact_for_approvals: v })} placeholder="e.g. We're launching a new outlet in June. We have a big sale coming up in October..." />
+        </Field> */}
+ <Field label="Who will be the point of contact for approvals? (If any)">
+          <TextInput required={true} value={data.contact_for_approvals} onChange={v => update({ contact_for_approvals: v })} placeholder="" />
+        </Field>
+
       </FormCard>
       <NavBar
         onBack={onBack} onNext={onNext}

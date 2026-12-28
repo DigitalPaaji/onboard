@@ -23,6 +23,9 @@ export default function Step3Brand({ data, update, onNext, onBack, stepNumber, t
             selected={data.logoStatus} onChange={v => update({ logoStatus: v })}
           />
         </Field>
+            <Field label="Do you have existing brand fonts? " hint="Share hex codes or color names — or say 'Not decided yet'.">
+          <TextInput value={data.brandfont} onChange={v => update({ brandfont: v })} placeholder="e.g. Sans, Roboto Serif, Poppins — or 'Not decided yet'" />
+        </Field>
         <Field label="Are there any brands whose style you admire?" hint="Could be competitors or completely different industries.">
           <TextArea value={data.brandAdmire} onChange={v => update({ brandAdmire: v })} placeholder="e.g. Raw Pressery for their clean packaging, Paper Boat for their storytelling..." />
         </Field>

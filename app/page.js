@@ -12,10 +12,15 @@ import Step7Budget from "./steps/Step7Budget";
 import Step8Content from "./steps/Step8Content";
 import Step9Comms from "./steps/Step9Comms";
 
+
+/////designation    bizmodel  brandfont in_house_team  target_location showcasing_videos 
+//   contact_for_approvals
+////    -youBetter
 const INITIAL_DATA = {
   // Step 1
   bizName: "",
   ownerName: "",
+  designation:"",
   email: "",
   phone: "",
   website: "",
@@ -30,6 +35,7 @@ const INITIAL_DATA = {
   incomeLevel: "",
   custProblem: "",
   custValues: [],
+  bizmodel:"B2B",
 
   // Step 3
   brandPersonality: [],
@@ -37,7 +43,7 @@ const INITIAL_DATA = {
   logoStatus: "",
   brandAdmire: "",
   brandFeel: "",
-
+  brandfont:"",
   // Step 4
   platforms: [],
   handles: "",
@@ -45,11 +51,12 @@ const INITIAL_DATA = {
   postFreq: "",
   whatWorked: "",
   paidAdsBefore: "",
+  in_house_team : "",
 
   // Step 5
   competitors: "",
   compBetter: "",
-  youBetter: "",
+  // youBetter: "",
   usp: "",
 
   // Step 6
@@ -62,13 +69,14 @@ const INITIAL_DATA = {
   budget: "",
   wantAds: "",
   budgetFlex: "",
-
+  target_location:"No",
   // Step 8
   contentTypes: [],
   contentLang: "",
   contentAssets: "",
   noContent: "",
   inspoAccounts: "",
+  showcasing_videos :"Yes",
 
   // Step 9
   commChannel: "",
@@ -76,6 +84,7 @@ const INITIAL_DATA = {
   approval: "",
   mktgKnowledge: "",
   anythingElse: "",
+  contact_for_approvals:""
 };
 
 const STEPS = [
@@ -89,7 +98,8 @@ const STEPS = [
   { label: "Content", component: Step8Content },
   { label: "Comms", component: Step9Comms },
 ];
-// AKfycbzLiNAPUHreDJW-BXA-eb_zkPP-AQhkrqOCQRSDiyjwBGswtggrTfq9F7bMJpM6pBlNpw
+
+
 export default function Home() {
   const [data, setData] = useState(INITIAL_DATA);
   const [currentStep, setCurrentStep] = useState(0);
@@ -111,126 +121,133 @@ export default function Home() {
       setSubmitError("");
     }
   };
-
+// 1-nuoYKPYwzAbSWu7olXu7ZOGg5VlWDygTRNikYumx4g
   const handleSubmit = async () => {
     if (isSubmitting) return;
 
-    // const GOOGLE_SHEETS_WEB_APP_URL =
-    //   "https://script.google.com/macros/s/AKfycbwqNRqppQ6N-bFRaq6gzPyI25jcuAwL4pkylVpRIx76dtEUbL1upnsKB8Z30mmmDIl84Q/exec";
-    const baseUrl = `https://crmapi.crm.digitalpaaji.com/api/v1/onboarding/create`
+submitToCrm()
+  };
+
+
+const submitToCrm = async()=>{
+try {
+   const baseUrl = `https://crmapi.crm.digitalpaaji.com/api/v1/onboarding/create`
     // const baseUrl = `http://localhost:8000/api/v1/onboarding/create`
 
-    try {
-      setIsSubmitting(true);
-      setSubmitError("");
+const fullData = {
+  // Basic Information
+  ownerName: data.ownerName || "",
+  businessName: data.bizName || "",
+  designation: data.designation || "",
+  phone: data.phone || "",
+  email: data.email || "",
+  city: data.city || "",
+  website: data.website || "",
 
-      const fullData = {
-  businessName: data.bizName,
-  ownerName: data.ownerName,
-  email: data.email,
-  phone: data.phone,
-  website: data.website,
-  city: data.city,
-  businessDesc: data.bizDesc,
-  businessAge: data.bizAge,
 
-  ownerAgeRange: data.ageRange,
-  gender: data.gender,
-  customersLocation: data.custLocation,
-  incomeLevel: data.incomeLevel,
-  customersProblem: data.custProblem,
-  customersValues: data.custValues,
 
-  brandPersonality: data.brandPersonality,
-  brandColors: data.brandColors,
-  logoStatus: data.logoStatus,
-  brandAdmire: data.brandAdmire,
-  brandFeel: data.brandFeel,
 
-  platforms: data.platforms,
-  handles: data.handles,
-  followers: data.followers,
-  postFrequency: data.postFreq,
-  whatWorked: data.whatWorked,
-  paidAdsBefore: data.paidAdsBefore,
+  industry: data.industry || "",
+  businessDesc: data.bizDesc || "",
+  bizmodel: data.bizmodel || "",
 
-  competitors: data.competitors,
-  competitorsBetter: data.compBetter,
-  youBetter: data.youBetter,
-  usp: data.usp,
+  // Customer
+  customersValues: data.custValues || "",
+  ownerAgeRange: data.ageRange || "",
+  gender: data.gender || "",
+  customersLocation: data.custLocation || "",
+  customersProblem: data.custProblem || "",
 
-  primaryGoal: data.primaryGoal,
-  winIn3Months: data.win3months,
-  visionIn1Year: data.vision1yr,
-  avoidThis: data.avoidThis,
+  // Content
+  contentTypes: data.contentTypes || "",
+  brandAdmire: data.brandAdmire || "",
+  contentAssets: data.contentAssets || "",
+  contentLanguage: data.contentLang || "",
+  noContent: data.noContent || "",
+  inspirationAccounts: data.inspoAccounts || "",
+  showcasing_videos: data.showcasing_videos || "",
+  communicationChannel: data.commChannel || "",
+  updateFrequency: data.updateFreq || "",
+  approval: data.approval || "",
+  digitalMarketingKnowledge: data.mktgKnowledge || "",
 
-  budget: data.budget,
-  wantAds: data.wantAds,
-  budgetFlexibility: data.budgetFlex,
+  // Goals
+  primaryGoal: data.primaryGoal || "",
+  avoidThis: data.avoidThis || "",
+  winIn3Months: data.win3months || "",
+  visionIn1Year: data.vision1yr || "",
 
-  contentTypes: data.contentTypes,
-  contentLanguage: data.contentLang,
-  contentAssets: data.contentAssets,
-  noContent: data.noContent,
-  inspirationAccounts: data.inspoAccounts,
 
-  communicationChannel: data.commChannel,
-  updateFrequency: data.updateFreq,
-  approval: data.approval,
-  digitalMarketingKnowledge: data.mktgKnowledge,
-  anythingElse: data.anythingElse,
+  whatWorked: data.whatWorked || "",
+
+  // Brand
+  brandPersonality: data.brandPersonality || "",
+  logoStatus: data.logoStatus || "",
+  brandColors: data.brandColors || "",
+  brandFeel: data.brandFeel || "",
+  brandfont: data.brandfont || "",
+  handles: data.handles || "",
+  competitors: data.competitors || "",
+  competitorsBetter: data.compBetter || "",
+  // youBetter: data.youBetter || "",
+  usp: data.usp || "",
+
+  // Services
+  wantAds: data.wantAds || "",
+  budgetFlexibility: data.budgetFlex || "",
+  target_location: data.target_location || "",
+
+  // Marketing
+  platforms: data.platforms || "",
+  postFrequency: data.postFreq || "",
+  paidAdsBefore: data.paidAdsBefore || "",
+  in_house_team: data.in_house_team || "",
+  budget: data.budget || "",
+
+
+ 
+
+  followers: data.followers || "",
+
+  // Start
+  businessAge: data.bizAge || "",
+ 
+  anythingElse: data.anythingElse || "",
+  contact_for_approvals: data.contact_for_approvals || "",
+  incomeLevel: data.incomeLevel || ""
 };
 
-      const response = await fetch(baseUrl, {
-        method: "POST",
-        headers:{
-         "Content-Type": "application/json"
-        },
-        body: JSON.stringify(fullData),
-      });
+const response = await fetch(baseUrl, {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify(fullData),
+});
 
-      if (!response.ok) {
-        throw new Error(`Submission failed with status ${response.status}`);
-      }
+const result = await response.json();
 
-      /*
-       * Reading as text first prevents an error when Apps Script returns
-       * an empty response or non-JSON response.
-       */
-      const responseText = await response.text();
 
-      let result = null;
-
-      if (responseText) {
-        try {
-          result = JSON.parse(responseText);
-        } catch {
-          result = {
-            success: true,
-            message: responseText,
-          };
-        }
-      }
-
-      if (result?.success === false) {
+   if (result?.success === false) {
         throw new Error(result.message || "Form submission failed.");
       }
 
-      console.log("Google Sheets response:", result);
+ setSubmitted(true);
 
-      setSubmitted(true);
-    } catch (error) {
-      console.error("Submission error:", error);
 
-      setSubmitError(
+} catch (error) {
+   setSubmitError(
         error instanceof Error
           ? error.message
           : "Something went wrong. Please try again."
       );
-    } finally {
+} finally {
       setIsSubmitting(false);
     }
-  };
+}
+
+
+
 
   const goNext = async (event) => {
     event?.preventDefault();

@@ -20,8 +20,16 @@ export default function Step2Audience({ data, update, onNext, onBack, stepNumber
             ]} />
           </Field>
         </TwoCol>
+
+<Field label="What is Your business model?">
+          <OptionsGrid
+            options={['B2B', 'B2C', 'C2C)', 'C2B']}
+            selected={data.bizmodel} onChange={v => update({ bizmodel: v })}
+          />
+        </Field>
+
         <Field label="Where are your customers located?" hint="City, state, national, or international?">
-          <TextInput value={data.custLocation} onChange={v => update({ custLocation: v })} placeholder="e.g. Patiala & nearby cities, Chandigarh, Ludhiana" />
+          <TextInput value={data.custLocation} onChange={v => update({ custLocation: v })} placeholder="City, state, national, or international" />
         </Field>
         <Field label="What is their income / lifestyle level?">
           <OptionsGrid
@@ -32,13 +40,16 @@ export default function Step2Audience({ data, update, onNext, onBack, stepNumber
         <Field label="What problem does your product/service solve for them? *" hint="Think about the pain or need your customer has before they find you.">
           <TextArea required={true} value={data.custProblem} onChange={v => update({ custProblem: v })} placeholder="They want healthy, natural drinks without artificial preservatives..." />
         </Field>
+
         <Field label="What do your customers care about most? (Select all that apply)">
           <OptionsGrid
             multi
-            options={['Price / Value', 'Quality', 'Health & wellness', 'Convenience', 'Status / Prestige', 'Local / Authentic', 'Sustainability', 'Trust / Reviews']}
+            options={['Price / Value', 'Quality', 'Health & wellness', 'Convenience', 'Status / Prestige', 'Local / Authentic', 'Sustainability', 'Trust / Reviews',"Others"]}
             selected={data.custValues} onChange={v => update({ custValues: v })}
           />
         </Field>
+
+
       </FormCard>
       <NavBar onBack={onBack}  stepNumber={stepNumber} totalSteps={totalSteps} nextLabel="Next — Brand Identity →" />
     </OuterFormCard>

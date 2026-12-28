@@ -1,5 +1,5 @@
 'use client'
-import { FormCard, Field, TextArea, SelectInput, OptionsGrid, NavBar, SectionIntro } from '../ui'
+import { FormCard, Field, TextArea, SelectInput, OptionsGrid, NavBar, SectionIntro, TextInput } from '../ui'
 
 export default function Step4Social({ data, update, onNext, onBack, stepNumber, totalSteps }) {
   return (
@@ -27,14 +27,13 @@ export default function Step4Social({ data, update, onNext, onBack, stepNumber, 
             'A few times a month', 'Rarely / Inconsistently', 'Not posting yet',
           ]} />
         </Field>
-        <Field label="What has worked well for you on social media so far?" hint="It's fine to say 'nothing yet' — that's useful info too!">
+        <Field label="Which content formats work best for your business?" hint="It's fine to say 'nothing yet' — that's useful info too!">
           <TextArea value={data.whatWorked} onChange={v => update({ whatWorked: v })} placeholder="Our product photos with prices do well. Reels haven't taken off yet..." />
         </Field>
-        <Field label="Have you run any paid ads before?">
-          <OptionsGrid
-            options={['Yes, regularly', 'Tried once or twice', 'No, never']}
-            selected={data.paidAdsBefore} onChange={v => update({ paidAdsBefore: v })}
-          />
+       
+     {/*   */}
+<Field label="Do you have an in-house team for photoshoots and video production?" hint="">
+          <TextInput value={data.in_house_team} onChange={v => update({ in_house_team: v })} placeholder="....." />
         </Field>
       </FormCard>
       <NavBar onBack={onBack} onNext={onNext} stepNumber={stepNumber} totalSteps={totalSteps} nextLabel="Next — Competitors →" />

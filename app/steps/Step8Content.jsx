@@ -25,11 +25,17 @@ export default function Step8Content({ data, update, onNext, onBack, stepNumber,
             selected={data.contentAssets} onChange={v => update({ contentAssets: v })}
           />
         </Field>
+         <Field label="Are you comfortable showcasing videos of your founder/team?">
+          <OptionsGrid
+            options={['Yes', 'No']}
+            selected={data.showcasing_videos} onChange={v => update({ showcasing_videos: v })}
+          />
+        </Field>
         <Field label="Are there any topics you never want us to post about?">
           <TextInput value={data.noContent} onChange={v => update({ noContent: v })} placeholder="e.g. Political topics, direct competitor mentions..." />
         </Field>
         <Field label="Share 2–3 social media accounts you admire (any industry)" hint="We'll use these as reference for visual style, tone, or content ideas.">
-          <TextArea value={data.inspoAccounts} onChange={v => update({ inspoAccounts: v })} placeholder="@paperboat, @rawpressery — I like their natural storytelling style..." />
+          <TextArea value={data.inspoAccounts} onChange={v => update({ inspoAccounts: v })} placeholder="We'll use these as reference for visual style, tone, or content ideas." />
         </Field>
       </FormCard>
       <NavBar onBack={onBack} onNext={onNext} stepNumber={stepNumber} totalSteps={totalSteps} nextLabel="Next — Communication →" />
